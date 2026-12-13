@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ubm-controls"
+version = "0.1.0"
+description = "Control experiments for the Universal Brain Model paper (Meta FAIR, 2026), run with its own code"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "universal-brain==0.1.1",
+  "neuralset[all]==0.5.0",
+  "neuralfetch[all,quickstart]==0.5.0",
+  "neuraltrain[pretrain]==0.5.0",
+  "neuralbench==0.5.0",
+  "moabb", "nemar-py", "sentencepiece", "tiktoken", "protobuf", "wandb",
+]
+
+# study loaders missing from public neuralfetch 0.5.0: scanned by neuralset
+[project.entry-points."neuralset.studies"]
+ubm_controls = "ubm_controls.loaders"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.egg-info/
+*.log
+wandb/
+studies*/
+runs/
